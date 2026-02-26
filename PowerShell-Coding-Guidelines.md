@@ -68,10 +68,10 @@ These guidelines enforce readable, maintainable, and consistent PowerShell code.
 ## 2.1 Namespace conventions (modules and functions)
 - Modules and functions must follow a clear namespace strategy.
 - Module naming pattern is mandatory:
-  - **`yvfrii.[PS|PWSH].<ModuleName>`**
+  - **`YFridelance.[PS|PWSH].<ModuleName>`**
 - Examples:
-  - `yvfrii.PS.ClientManagement`
-  - `yvfrii.PWSH.Automation`
+  - `YFridelance.PS.ClientManagement`
+  - `YFridelance.PWSH.Automation`
 - Exported function names must remain Verb-Noun and be scoped to the module domain (clear, non-generic naming).
 
 ---
@@ -293,7 +293,7 @@ if ($null -ne $Volume) {
 1. Variables: always PascalCase and descriptive.
 2. No one-letter variable names except rare local loop cases.
 3. Functions follow Verb-Noun.
-4. Modules must use namespace pattern `yvfrii.[PS|PWSH].<ModuleName>`.
+4. Modules must use namespace pattern `YFridelance.[PS|PWSH].<ModuleName>`.
 5. Use splatting from 4 parameters onward.
 6. Keep performance in mind: support both PS 5.1 and 7+; use PS7 `ForEach-Object -Parallel` with version guard, otherwise `foreach (...) {}`.
 7. Empty `catch` blocks are forbidden.
