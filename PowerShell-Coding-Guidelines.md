@@ -126,11 +126,30 @@ Set-ClientConfiguration @Parameters
 - Prefer **`foreach (...) {}` over pipeline + `ForEach-Object`** when performance matters.
 - Use `Where-Object` carefully and avoid unnecessary filtering in large pipelines.
 
-✅ Preferred:
+### 6.1 PowerShell 5.1 and 7 compatibility
+- Default baseline is **compatible with both Windows PowerShell 5.1 and PowerShell 7+**.
+- Keep shared code paths 5.1-safe unless there is a clear performance/feature benefit.
+- If a PowerShell 7-only optimization is used, provide a fallback for 5.1.
+
+### 6.2 Parallel processing strategy
+- On **PowerShell 7+**, prefer `ForEach-Object -Parallel` for suitable independent workloads.
+- On **PowerShell 5.1**, use classic `foreach` (or explicit runspace jobs when justified).
+- Never use `-Parallel` without a version guard.
+
+✅ Preferred (cross-version safe):
 ```powershell
-foreach ($Volume in $Volumes) {
-    if ($Volume.DriveType -eq 'Fixed') {
-        # Processing
+if ($PSVersionTable.PSVersion.Major -ge 7) {
+    $Volumes | ForEach-Object -Parallel {
+        if ($_.DriveType -eq 'Fixed') {
+            # Processing
+        }
+    }
+}
+else {
+    foreach ($Volume in $Volumes) {
+        if ($Volume.DriveType -eq 'Fixed') {
+            # Processing
+        }
     }
 }
 ```
@@ -276,7 +295,7 @@ if ($null -ne $Volume) {
 3. Functions follow Verb-Noun.
 4. Modules must use namespace pattern `yvfrii.[PS|PWSH].<ModuleName>`.
 5. Use splatting from 4 parameters onward.
-6. Keep performance in mind: prefer `foreach (...) {}` over `ForEach-Object`; use `Where-Object` carefully.
+6. Keep performance in mind: support both PS 5.1 and 7+; use PS7 `ForEach-Object -Parallel` with version guard, otherwise `foreach (...) {}`.
 7. Empty `catch` blocks are forbidden.
 8. Ensure clean formatting and reliable error handling.
 9. Code and documentation are in English.
